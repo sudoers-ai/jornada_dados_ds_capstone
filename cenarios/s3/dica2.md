@@ -1,0 +1,1 @@
+**O que está errado:** a média geral mistura grupos muito diferentes. O cupom depende do **canal** (o app recebe mais) e da **primeira compra** (quem compra pela 1ª vez recebe mais). Sem quebrar, não se vê isso.

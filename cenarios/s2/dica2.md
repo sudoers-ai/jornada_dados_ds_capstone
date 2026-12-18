@@ -1,0 +1,1 @@
+**O que está errado:** a receita soma só os não devolvidos; o "número de pedidos" conta **clientes** distintos; o ticket médio usa só pedidos com **cupom**. Três filtros diferentes, três números que não conversam.

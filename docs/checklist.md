@@ -57,4 +57,6 @@ comuns. A conferência confere os **números**; a recomendação vai ao Cogno.
 
 * [ ] `make cenarios` lista os chamados
 * [ ] `make cenario c=j1`, conserto o `chamados/j1.py` e `make conferir c=j1`: resolvido
-* [ ] `make conferir c=j2` e `make conferir c=j3`: resolvidos
+* [ ] `make conferir c=j2` e `make conferir c=j3`: resolvidos (Júnior)
+* [ ] `p1`, `p2` e `p3` resolvidos (Pleno)
+* [ ] `s1`, `s2` e `s3` resolvidos (Sênior)

@@ -1,0 +1,1 @@
+**O que está errado:** tirar a Barato não apaga os pedidos dela; eles vão para outra transportadora. A substituta mais barata cobra **R$ 4,90/kg**. Logo há um custo novo — não uma economia do frete inteiro.

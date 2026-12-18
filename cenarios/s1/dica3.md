@@ -1,0 +1,1 @@
+**Como resolver:** calcule o desvio padrão amostral (`stddev_samp(valor)`) e o n do segmento, a meia-largura `1,96 × s / sqrt(n)`, e grave `ic_inferior = ponto − meia` e `ic_superior = ponto + meia`. Confira com `make conferir c=s1`.

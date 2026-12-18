@@ -1,0 +1,1 @@
+**O que está errado:** a devolução depende fortemente do **atraso** (pedido atrasado volta mais). Como a Barato Fretes atrasa muito, a taxa bruta dela sobe — mas isso é efeito do atraso, não da transportadora. Comparar sem separar o atraso é um erro de **fator de confusão**.

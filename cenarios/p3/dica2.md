@@ -1,0 +1,1 @@
+**O que está errado:** a janela de dados começa no meio de um mês e termina com pouquíssimos dias no último. Esses meses têm receita baixa só por serem **parciais** — marcá-los como completos faz parecer que houve uma queda.

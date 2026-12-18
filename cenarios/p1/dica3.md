@@ -1,0 +1,1 @@
+**Como resolver:** agrupe por `transportadora` **e** `atrasado` (`GROUP BY transportadora, atrasado`) e traga a coluna `atrasado` na tabela. Você vai ver que, dentro de cada faixa de atraso, a taxa é parecida entre as transportadoras. Confira com `make conferir c=p1`.

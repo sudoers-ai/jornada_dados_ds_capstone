@@ -1,0 +1,1 @@
+**Como resolver:** calcule `frete_realocado = soma(peso_kg) × 4,90` dos pedidos da Barato, e `impacto_liquido = frete_realocado − frete_atual`. O resultado é positivo (o custo sobe). Confira com `make conferir c=p2`.

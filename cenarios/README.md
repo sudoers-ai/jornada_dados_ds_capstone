@@ -46,6 +46,22 @@ número honesto, a partir de `analytics.pedidos`.
 | `j2` | "A soma por categoria não bate" | uma lista escrita à mão esquece uma categoria | todas as categorias aparecem e o total fecha |
 | `j3` | "A taxa de atraso parece baixa demais" | divide os atrasos pelo total geral, não pelos pedidos da transportadora | a taxa é por transportadora (atrasos dela ÷ pedidos dela) |
 
+## Os três do Pleno
+
+| | O chamado | O defeito | Resolvido quando |
+|---|---|---|---|
+| `p1` | "A Barato Fretes devolve mais — a culpa é dela?" | compara transportadoras sem separar o atraso (fator de confusão) | a tabela é por transportadora E por atraso, e mostra que a devolução segue o atraso |
+| `p2` | "Economizamos tirando a Barato Fretes?" | trata o frete atual inteiro como economia, ignorando a realocação | o impacto é frete realocado (à substituta) − atual: um aumento de custo |
+| `p3` | "A receita despencou no último mês?" | marca todo mês como completo, lendo meses parciais como queda | os meses parciais ficam marcados (completo=false) |
+
+## Os três do Sênior
+
+| | O chamado | O defeito | Resolvido quando |
+|---|---|---|---|
+| `s1` | "A diretoria não vê a margem" | entrega o ponto sem intervalo de confiança | há ponto e IC 95% (média ± 1,96 × desvio ÷ raiz de n), com faixa de verdade |
+| `s2` | "Os números mudam de um slide para o outro" | cada métrica sai de uma consulta com filtro próprio | receita, pedidos e ticket vêm da mesma fonte e batem |
+| `s3` | "O cupom médio não diz para onde o orçamento vai" | entrega um número geral que esconde a concentração | o uso de cupom é quebrado por canal e por primeira compra |
+
 ## Testar
 
 ```bash

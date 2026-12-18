@@ -1,0 +1,1 @@
+**O que está errado:** uma média de poucos pedidos tem incerteza. O intervalo de confiança de 95% é `média ± 1,96 × (desvio padrão amostral ÷ raiz de n)`. Sem ele, a diretoria acha que o número é exato.

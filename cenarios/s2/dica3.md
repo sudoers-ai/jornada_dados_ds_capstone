@@ -1,0 +1,1 @@
+**Como resolver:** tire os filtros e calcule os três da mesma base: `receita_total = sum(valor)`, `pedidos = count(*)` e `ticket_medio = sum(valor) / count(*)` sobre `analytics.pedidos` inteira. Confira com `make conferir c=s2`.

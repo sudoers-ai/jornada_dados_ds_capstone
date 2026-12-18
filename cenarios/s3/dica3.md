@@ -1,0 +1,1 @@
+**Como resolver:** agrupe por `canal` **e** `primeira_compra` (`GROUP BY canal, primeira_compra`) e calcule `sum(cupom::int)::float / count(*)` em cada grupo. São 4 linhas. Confira com `make conferir c=s3`.

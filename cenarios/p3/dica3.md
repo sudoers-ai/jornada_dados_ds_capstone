@@ -1,0 +1,1 @@
+**Como resolver:** pegue `min(dt_pedido)` e `max(dt_pedido)`. Um mês é completo quando o seu primeiro dia é ≥ ao mínimo e o seu último dia é ≤ ao máximo. Marque `completo=false` nos meses das pontas. Confira com `make conferir c=p3`.
