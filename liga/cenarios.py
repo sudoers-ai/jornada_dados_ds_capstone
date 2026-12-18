@@ -44,9 +44,9 @@ DICAS = 3
 
 # Os totais fixos de analytics.pedidos (semente 42). Se mudarem, alguem mexeu
 # nos dados: o chamado se resolve na analise (schema chamados), nao nos dados.
-TOTAL_PEDIDOS = 45000
-SOMA_VALOR = 10057714.06
-SOMA_FRETE = 404469.52
+TOTAL_PEDIDOS = 44846
+SOMA_VALOR = 853093118.34
+SOMA_FRETE = 405263.17
 
 
 class Recusa(Exception):

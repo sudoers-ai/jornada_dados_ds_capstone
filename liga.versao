@@ -1,0 +1,5 @@
+# Família de imagens e momento de dados da Liga Sudoers (unificação 2027.1).
+# Este arquivo é a fonte da verdade da versão; NÃO edite à mão.
+# Para trocar de versão sem perder o seu trabalho, use: make atualizar
+FAMILIA=2027.1
+MOMENTO=v1-crescimento-2026-12

@@ -11,3 +11,6 @@ entrega/artefatos/
 # os chamados do dia a dia (estado local da equipe)
 .cenarios.json
 chamados/
+
+# trava local da versao (familia/momento fixados nesta maquina)
+.liga.lock

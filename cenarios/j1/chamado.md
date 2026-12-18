@@ -2,7 +2,7 @@
 
 **De:** Marina, do Marketing
 
-> O relatório diz que o **ticket médio do app passa de R$ 1.800**, e isso não
+> O relatório diz que o **ticket médio do app passa de R$ 100 mil**, e isso não
 > faz sentido: a maioria dos pedidos é bem menor. Desconfio que a conta está
 > dividindo errado. O script que monta a tabela é o `chamados/j1.py`. Pode
 > deixar o ticket médio **honesto**, por canal?

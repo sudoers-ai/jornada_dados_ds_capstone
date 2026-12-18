@@ -1,6 +1,6 @@
 # A soma por categoria não bate com o faturamento
 
-**De:** Paulo, do Financeiro
+**De:** Rafaela, da Controladoria
 
 > Peguei a tabela de receita por categoria para conferir o fechamento, e a
 > **soma geral ficou menor** que o nosso faturamento. Parece que **uma

@@ -70,7 +70,7 @@ banca** (a nota) estão logo abaixo e, em detalhe, em
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`** — todos os comandos começam com ele
-* [ ] ~2 GB de RAM livres e ~2 GB de disco
+* [ ] ~4 GB de RAM livres e ~4 GB de disco
 * [ ] Um navegador (o JupyterLab abre nele)
 
 > **Você não precisa instalar Python, Jupyter, pandas nem PostgreSQL.** Tudo
@@ -92,6 +92,22 @@ Além do Docker, falta só o `make`:
 | Ubuntu / Debian | `sudo apt update && sudo apt install make` |
 | Fedora | `sudo dnf install make` |
 | Mac | `xcode-select --install` |
+
+---
+
+## 💿 Instalar
+
+Você vai precisar do Docker aberto. Só isso.
+
+1. `make instalar` — baixa as ferramentas prontas da Jornada (só na primeira
+   vez; depois ficam guardadas no seu computador).
+2. `make subir` — liga tudo e deixa o ambiente pronto com os dados da Liga.
+
+Pronto. Comece pelo contrato em [contrato/README.md](./contrato/README.md).
+
+Dica: se um dia aparecer "há versão nova", é porque a Jornada melhorou as
+ferramentas. Enquanto você estiver no meio de um desafio, nada muda. Quando
+quiser atualizar, feche os desafios abertos e rode `make atualizar`.
 
 ---
 
@@ -119,9 +135,9 @@ memória. Se uma porta estiver ocupada, troque no arquivo `.env`.
 make subir
 ```
 
-Na primeira vez ele monta as imagens e **carrega os dados da Liga** (a tabela
-`analytics.pedidos`, 45.000 pedidos de 180 dias, com semente fixa). No fim,
-mostra o endereço do JupyterLab.
+Na primeira vez ele **carrega os dados da Liga** do momento congelado e
+constrói a tabela `analytics.pedidos` (44.846 pedidos, de 05/03 a 15/11/2026,
+com semente fixa). No fim, mostra o endereço do JupyterLab.
 
 ### 4. Pegue o ponto de partida
 
@@ -263,7 +279,7 @@ Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva noss
 * [❓ FAQ](./docs/faq.md) — erros comuns e como resolver
 * [⌨️ Comandos](./docs/comandos.md) — todo `make` e o que ele faz
 * [📖 Glossário](./docs/glossario.md) — baseline, indicador, impacto, causalidade...
-* [🏗️ De onde vêm os dados](./carga/README.md) — o gerador e a tabela `analytics.pedidos`
+* [🏗️ De onde vêm os dados](./carga/README.md) — o momento e a tabela `analytics.pedidos`
 
 ---
 

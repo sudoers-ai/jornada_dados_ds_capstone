@@ -53,7 +53,10 @@ for arq in mds():
             erros.append("%s: link quebrado -> %s" % (arq, alvo))
 
 # 2. comandos make
-alvos_make = set(re.findall(r"^([a-zA-Z0-9_-]+):", ler("Makefile"), re.M))
+# os alvos de familia/momento (instalar, atualizar, restaurar-momento...) vem
+# da peca comum liga.mk, incluida pelo Makefile: conte os dois.
+_mk = ler("Makefile") + ("\n" + ler("liga.mk") if os.path.exists(os.path.join(RAIZ, "liga.mk")) else "")
+alvos_make = set(re.findall(r"^([a-zA-Z0-9_-]+):", _mk, re.M))
 n_make = 0
 for arq in mds():
     for alvo in re.findall(r"\bmake ([a-z][a-z0-9_-]*)", ler(arq)):

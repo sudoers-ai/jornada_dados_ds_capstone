@@ -1,28 +1,47 @@
 # ==========================================================================
 # Liga Sudoers - Capstone de Ciencia de Dados (Decision Intelligence)
 #
-#   postgres   os dados da Liga: a tabela analytics.pedidos (180 dias)
-#   jupyter    JupyterLab com pandas, scikit-learn e scipy: onde a equipe trabalha
+#   liga-dados  o MOMENTO congelado da Liga (universo v1, crescimento): entrega
+#               os dados num volume e encerra. A base vem DELE, nao e regerada.
+#   postgres    o banco da Liga: carrega o momento na primeira subida (schemas
+#               public e liga); o curso constroi analytics.pedidos a partir dele
+#   jupyter     JupyterLab da familia (pandas, scikit-learn, scipy): onde a equipe trabalha
 #
 # Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
 # As portas so ficam visiveis na sua maquina (127.0.0.1).
+# As imagens e o momento vem da familia versionada (veja liga.versao).
 # ==========================================================================
 name: jornada_dados_ds_capstone
 
 services:
 
+  # servico SO de dados: entrega o MOMENTO congelado da Liga num volume e encerra.
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    container_name: ds_capstone_dados
+    command: ["true"]
+    volumes:
+      - momento:/momento
+    networks: [ds_net]
+
   postgres:
-    image: postgres:16
+    image: pgvector/pgvector:pg16
     container_name: ds_capstone_postgres
     environment:
       TZ: America/Sao_Paulo
       POSTGRES_USER: sudoers
       POSTGRES_PASSWORD: password
       POSTGRES_DB: liga_sudoers
+      LIGA_MOMENTO: ${MOMENTO}
     ports:
       - "127.0.0.1:${PORTA_POSTGRES:-9860}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - momento:/momento:ro
+      - ./carga/init:/docker-entrypoint-initdb.d:ro
+    depends_on:
+      liga-dados:
+        condition: service_completed_successfully
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U sudoers -d liga_sudoers"]
       interval: 5s
@@ -31,9 +50,11 @@ services:
     networks: [ds_net]
 
   jupyter:
-    build: ./ferramentas
-    image: jornada_dados_ds_capstone/jupyter
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
     container_name: ds_capstone_jupyter
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser",
+              "--IdentityProvider.token=", "--ServerApp.password=",
+              "--ServerApp.root_dir=/app", "--LabApp.default_url=/lab/tree/entrega"]
     # roda com o SEU usuario: a entrega que voce salvar continua sua
     user: "${UID:-1000}:${GID:-1000}"
     environment:
@@ -43,6 +64,11 @@ services:
       PGPASSWORD: password
       PGDATABASE: liga_sudoers
       PYTHONPATH: /app
+      # HOME gravavel: no runner (e em Linux com UID != 1000) o jupyter roda com
+      # o UID do checkout e /home/liga (dono 1000) nao e gravavel; sem isto o
+      # JupyterLab nao cria ~/.local/share/jupyter/runtime e nunca fica healthy
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
     ports:
       - "127.0.0.1:${PORTA_JUPYTER:-9861}:8888"
     volumes:
@@ -64,3 +90,4 @@ networks:
 
 volumes:
   pgdata:
+  momento:
