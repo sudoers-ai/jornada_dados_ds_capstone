@@ -1,6 +1,6 @@
 # "A receita despencou no último mês" — despencou mesmo?
 
-**De:** Sofia, de Marketing
+**De:** Marina, do Marketing
 
 > Fui montar o gráfico de receita mês a mês e o **último mês caiu quase a zero**.
 > Entrei em pânico, mas aí percebi que a base talvez não tenha o mês inteiro. Se

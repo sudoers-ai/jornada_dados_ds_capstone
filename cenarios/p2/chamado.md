@@ -1,6 +1,6 @@
 # "Economizamos tirando a Barato Fretes" — tem certeza?
 
-**De:** Paulo, do Financeiro
+**De:** Rafaela, da Controladoria
 
 > Alguém montou uma conta dizendo que, se a Liga tirar a **Barato Fretes**, a
 > gente economiza **todo o frete que ela cobra hoje**. Isso me soa otimista

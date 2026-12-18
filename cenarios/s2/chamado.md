@@ -1,6 +1,6 @@
 # Os números mudam de um slide para o outro
 
-**De:** Lúcia, da Diretoria
+**De:** Teresa, diretora de Operações
 
 > Na apresentação de vocês, a **receita total** do slide 3 não bate com a do
 > slide 7, e o **número de pedidos** está diferente do relatório. Isso derruba a

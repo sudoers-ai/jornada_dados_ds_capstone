@@ -12,7 +12,8 @@ from liga.banco import motor, sql
 # uma delas. O WHERE abaixo so soma as que estao na lista, entao uma categoria
 # some do relatorio e o total nao fecha.
 CATEGORIAS = ("Eletronicos", "Vestuario", "Livros", "Alimentos", "Moveis",
-              "Informatica", "Beleza", "Esportes", "Brinquedos")
+              "Informatica", "Beleza", "Esportes", "Brinquedos", "Automotivo",
+              "Ferramentas")
 
 lista = "', '".join(CATEGORIAS)
 df = sql("SELECT categoria, round(sum(valor), 2) AS receita FROM analytics.pedidos "

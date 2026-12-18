@@ -44,9 +44,9 @@ DICAS = 3
 
 # Os totais fixos de analytics.pedidos (semente 42). Se mudarem, alguem mexeu
 # nos dados: o chamado se resolve na analise (schema chamados), nao nos dados.
-TOTAL_PEDIDOS = 45000
-SOMA_VALOR = 10057714.06
-SOMA_FRETE = 404469.52
+TOTAL_PEDIDOS = 44846
+SOMA_VALOR = 853093118.34
+SOMA_FRETE = 405263.17
 
 
 class Recusa(Exception):
@@ -92,6 +92,8 @@ def modulo(c):
 def para_terminal(md):
     linhas = []
     for l in md.strip().splitlines():
+        if re.match(r"^\s*<!--.*-->\s*$", l):  # marcador HTML (ex.: dos videos): so o GitHub mostra
+            continue
         if l.startswith("# "):
             l = N + l[2:].strip() + F
         elif l.startswith("## "):
