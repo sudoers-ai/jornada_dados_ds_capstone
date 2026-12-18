@@ -5,6 +5,7 @@
 # Gere/confira com: python3 gerar_videos.py [--conferir]
 canal: "@TalkSudoers"
 catalogo: ferramentas/familia/videos/canal_2026-12-18.tsv
+catalogo_medium: ferramentas/familia/videos/medium_2026-12-18.tsv
 curso_readme: README.md
 etapas_glob: trilha/*/README.md
 chamados_path: cenarios/{c}/chamado.md
@@ -43,6 +44,7 @@ aprofundar:
     - IIWcsmJIFgw
 
 # Cortes de apoio sobre o caminho do dado a decisao com IA.
+apoio_titulo: "## 🎬 Cortes de apoio"
 apoio:
   Do dado à decisão com IA:
     - APn3exscQRI
@@ -53,3 +55,11 @@ apoio:
     - R8uMKFJXIh8
     - R64VmSkL-jg
     - lNCa-eJJVy0
+
+# Artigos do Medium (so ids: o hex no fim da URL, do catalogo do Medium), por tema.
+artigos_aprofundar:
+  Da análise à previsão:
+    - 30b7c5f8585e
+    - 419e235acc4f
+  Transformar dado em informação:
+    - 393c8cb8298d

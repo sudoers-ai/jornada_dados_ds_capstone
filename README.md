@@ -235,7 +235,7 @@ Vídeos do canal **[@TalkSudoers](https://www.youtube.com/@TalkSudoers)** que
 ajudam em cada parte do contrato. São opcionais.
 
 <!-- videos:inicio apoio -->
-## 📚 Material de apoio
+## 🎬 Cortes de apoio
 
 Cortes rápidos que ajudam no dia a dia.
 
@@ -254,7 +254,7 @@ Cortes rápidos que ajudam no dia a dia.
 <!-- videos:inicio aprofundar -->
 ## Para aprofundar
 
-Aulas mais longas, para quem quer ir além da trilha.
+Aulas e artigos mais longos, para quem quer ir além da trilha.
 
 **Parte 1 — Problema e indicador**
 
@@ -297,6 +297,15 @@ Aulas mais longas, para quem quer ir além da trilha.
 
 - [Data Modeling 04 - Dashboards Operacionais](https://www.youtube.com/watch?v=ZLtfLNKB3l4)
 - [Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território](https://www.youtube.com/watch?v=IIWcsmJIFgw)
+
+**Da análise à previsão**
+
+- [Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território](https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e) — artigo
+- [Capítulo 07 — A Era da Previsão: Quando os Dados Aprenderam a Antecipar](https://medium.com/@aquino.vale/cap%C3%ADtulo-07-a-era-da-previs%C3%A3o-quando-os-dados-aprenderam-a-antecipar-419e235acc4f) — artigo
+
+**Transformar dado em informação**
+
+- [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d) — artigo
 <!-- videos:fim aprofundar -->
 
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
