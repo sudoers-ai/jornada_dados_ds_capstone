@@ -41,3 +41,6 @@ if [ "$(saude postgres)" != healthy ] || [ "$(saude jupyter)" != healthy ]; then
 fi
 
 no_jupyter python -m liga.progresso
+
+echo
+no_jupyter python -m liga.cenarios listar

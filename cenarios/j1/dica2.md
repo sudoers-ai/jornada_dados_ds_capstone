@@ -1,0 +1,1 @@
+**O que está errado:** o ticket médio **por pedido** é `receita ÷ número de pedidos`. O script divide por `clientes` (clientes distintos). Como um cliente faz muitos pedidos, o resultado fica várias vezes maior do que deveria.

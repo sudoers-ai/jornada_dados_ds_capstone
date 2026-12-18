@@ -49,3 +49,12 @@ confere, item por item, que a entrega está completa e roda.
 
 * [ ] `make conferir` terminou com **Entrega completa e reprodutível**
 * [ ] Salvamos tudo (`Ctrl + S`) e rodamos `make derruba`
+
+### 7) Chamados do dia a dia (treino)
+
+Depois do contrato, os chamados do dia a dia treinam os erros de análise mais
+comuns. A conferência confere os **números**; a recomendação vai ao Cogno.
+
+* [ ] `make cenarios` lista os chamados
+* [ ] `make cenario c=j1`, conserto o `chamados/j1.py` e `make conferir c=j1`: resolvido
+* [ ] `make conferir c=j2` e `make conferir c=j3`: resolvidos

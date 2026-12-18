@@ -1,0 +1,1 @@
+**Como resolver:** deixe o banco agrupar **todas** as categorias — tire o `WHERE categoria IN (...)` e use só `GROUP BY categoria`. Assim nenhuma categoria nova fica de fora no futuro. Confira com `make conferir c=j2`.

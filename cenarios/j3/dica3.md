@@ -1,0 +1,1 @@
+**Como resolver:** use o número de pedidos **de cada transportadora** no denominador — por exemplo `sum(atrasado::int)::float / count(*)` dentro do `GROUP BY transportadora`. Confira com `make conferir c=j3`.

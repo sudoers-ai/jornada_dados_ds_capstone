@@ -275,6 +275,7 @@ make gabarito       # copia os modelos do contrato para entrega/
 make derruba        # para tudo, MANTENDO a sua entrega (use ao fim da aula)
 make subir          # volta de onde parou
 make diagnostico    # relatório completo para mandar à banca ou ao instrutor
+make cenarios       # os chamados do dia a dia (treino, depois do contrato)
 ```
 
 ---

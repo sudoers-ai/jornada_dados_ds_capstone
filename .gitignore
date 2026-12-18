@@ -7,3 +7,7 @@ saida/
 
 # os artefatos que o notebook da equipe gera ao rodar
 entrega/artefatos/
+
+# os chamados do dia a dia (estado local da equipe)
+.cenarios.json
+chamados/

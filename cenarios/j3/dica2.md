@@ -1,0 +1,1 @@
+**O que está errado:** a taxa de uma transportadora é `atrasos dela ÷ pedidos dela`. O script divide pelo **total geral** (todos os pedidos da Liga), então cada taxa fica proporcional ao volume e todas parecem pequenas.

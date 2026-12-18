@@ -24,7 +24,8 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 export PORTA_POSTGRES PORTA_JUPYTER
 
 .PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
-        jupyter psql sql conferir gabarito testar-trilha
+        jupyter psql sql rodar conferir gabarito testar-trilha \
+        cenario dica cenarios testar-cenarios
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -35,6 +36,8 @@ ajuda:  ## mostra esta ajuda
 	@echo ""
 	@echo "  O contrato esta no README.md e em contrato/README.md. A rubrica da banca,"
 	@echo "  em contrato/rubrica.md. A equipe trabalha na pasta entrega/."
+	@echo ""
+	@echo "  Chamados do dia a dia (depois do contrato): make cenarios"
 	@echo ""
 
 # ---------------------------------------------------------------- ambiente
@@ -86,9 +89,14 @@ sql:         ## roda um arquivo .sql no banco (make sql f=caminho.sql)
 	@test -n "$(f)" || (echo "uso: make sql f=caminho/do/arquivo.sql" && exit 1)
 	@$(NO_JUPYTER) psql -v ON_ERROR_STOP=1 -f $(f)
 
+rodar:       ## roda um arquivo .py no container (make rodar f=chamados/j1.py)
+	@test -n "$(f)" || (echo "uso: make rodar f=chamados/j1.py" && exit 1)
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) python -c "import runpy, sys; sys.argv = ['$(f)']; runpy.run_path('$(f)', run_name='__main__')"
+
 # ---------------------------------------------------------------- contrato
-conferir:    ## a entrega esta completa e roda? confere a pasta entrega/, item por item
-	@bash scripts/conferir.sh $(dir)
+conferir:    ## a entrega (sem c=) ou um chamado (make conferir c=j1)
+	@if [ -n "$(c)" ]; then bash scripts/cenario.sh conferir "$(c)"; else bash scripts/conferir.sh $(dir); fi
 
 gabarito:    ## copia os modelos do contrato para entrega/ (o ponto de partida da equipe)
 	@$(NO_JUPYTER) python -m liga.gabarito $(args)
@@ -98,3 +106,20 @@ testar-trilha: ## (manutencao) roda o conferir contra a entrega vazia, as .errad
 	@rm -rf saida/_solucoes
 	@if [ -n "$(s)" ]; then mkdir -p saida/_solucoes && cp -r "$(s)"/. saida/_solucoes/; fi
 	@$(NO_JUPYTER) python tests/testar_trilha.py $(if $(s),--solucoes saida/_solucoes); r=$$?; rm -rf saida/_solucoes; exit $$r
+
+# ---------------------------------------------------- chamados do dia a dia
+cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
+	@test -n "$(c)" || (echo "uso: make cenario c=j1   (c=0 desfaz os abertos; a lista: make cenarios)" && exit 1)
+	@bash scripts/cenario.sh abrir "$(c)"
+
+dica:        ## a proxima dica de um chamado (make dica c=j1)
+	@test -n "$(c)" || (echo "uso: make dica c=j1" && exit 1)
+	@bash scripts/cenario.sh dica "$(c)"
+
+cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
+	@bash scripts/cenario.sh listar
+
+testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
+	@bash scripts/esperar.sh
+	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
+	@$(NO_JUPYTER) python tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
