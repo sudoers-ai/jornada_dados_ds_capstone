@@ -1,5 +1,7 @@
 # 🎓 Liga Sudoers — Capstone de Ciência de Dados
 
+<!-- JORNADA_NOME: pendente -->
+
 > Parte da **Jornada de Dados**, Módulo 4. Este é o **projeto final** do MBA de
 > Data Science: *Decision Intelligence & AI Analytics Product*. A equipe pega
 > uma decisão real da Liga e entrega a **recomendação**, com o impacto esperado.

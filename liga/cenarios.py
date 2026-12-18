@@ -22,7 +22,7 @@ A conferencia confere os NUMEROS, recalculados de analytics.pedidos. A
 narrativa e a recomendacao (o que a equipe leva a banca) nao sao julgadas aqui:
 vao ao Cogno, que pede ao professor a validacao manual.
 
-O repositorio nao sabe de moedas: o relogio e as moedas sao do app (Jornada).
+O repositorio nao sabe de tokens: o relogio e os tokens de conhecimento sao do app (Jornada).
 O estado fica em .cenarios.json (fora do git).
 """
 import datetime
