@@ -1,0 +1,9 @@
+{
+  "decisao": "PREENCHA: a decisão em uma frase",
+  "indicador": "PREENCHA: o indicador e como é calculado",
+  "baseline": null,
+  "metodo": null,
+  "impacto_estimado": null,
+  "n": null,
+  "semente": 42
+}

@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.virtual_documents/
+saida/
+
+# os artefatos que o notebook da equipe gera ao rodar
+entrega/artefatos/

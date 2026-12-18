@@ -1,0 +1,66 @@
+# ==========================================================================
+# Liga Sudoers - Capstone de Ciencia de Dados (Decision Intelligence)
+#
+#   postgres   os dados da Liga: a tabela analytics.pedidos (180 dias)
+#   jupyter    JupyterLab com pandas, scikit-learn e scipy: onde a equipe trabalha
+#
+# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
+# As portas so ficam visiveis na sua maquina (127.0.0.1).
+# ==========================================================================
+name: jornada_dados_ds_capstone
+
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: ds_capstone_postgres
+    environment:
+      TZ: America/Sao_Paulo
+      POSTGRES_USER: sudoers
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: liga_sudoers
+    ports:
+      - "127.0.0.1:${PORTA_POSTGRES:-9860}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U sudoers -d liga_sudoers"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [ds_net]
+
+  jupyter:
+    build: ./ferramentas
+    image: jornada_dados_ds_capstone/jupyter
+    container_name: ds_capstone_jupyter
+    # roda com o SEU usuario: a entrega que voce salvar continua sua
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      TZ: America/Sao_Paulo
+      PGHOST: postgres
+      PGUSER: sudoers
+      PGPASSWORD: password
+      PGDATABASE: liga_sudoers
+      PYTHONPATH: /app
+    ports:
+      - "127.0.0.1:${PORTA_JUPYTER:-9861}:8888"
+    volumes:
+      - ./:/app
+    working_dir: /app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8888/api >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    networks: [ds_net]
+
+networks:
+  ds_net:
+    name: jornada_dados_ds_capstone_net
+
+volumes:
+  pgdata:
