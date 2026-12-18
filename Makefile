@@ -144,6 +144,7 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 testar-docs: ## (manutencao) confere os docs e a familia de imagens
 	@python3 tests/conferir_docs.py
 	@if [ -f checar_familia.py ]; then python3 checar_familia.py; else echo "  (checar_familia.py pendente: copie de comum/ com copiar_familia.sh)"; fi
+	@$(MAKE) --no-print-directory conferir-videos
 
 testar-sem-solucao: subir ## (prova publica) a entrega vazia e os chamados reprovam, e os docs batem
 	@bash scripts/esperar.sh

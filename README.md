@@ -234,37 +234,70 @@ prazo prometido, dias de entrega, atraso e devolução. De onde ela vem:
 Vídeos do canal **[@TalkSudoers](https://www.youtube.com/@TalkSudoers)** que
 ajudam em cada parte do contrato. São opcionais.
 
+<!-- videos:inicio apoio -->
+## 📚 Material de apoio
+
+Cortes rápidos que ajudam no dia a dia.
+
+**Do dado à decisão com IA**
+
+- [Como usar dados para tomar decisões eficazes   Guia Completo de Análise de Dados](https://www.youtube.com/shorts/APn3exscQRI)
+- [Dados na Tomada de Decisões  Como obter insights e direcionar sua empresa](https://www.youtube.com/shorts/eTZ0a0qvSmQ)
+- [A IA É ESSENCIAL PARA TODAS AS EMPRESAS](https://www.youtube.com/shorts/8GQnKjAV8bM)
+- [Relatórios ou Dashboards  A Verdade Sobre Dados!](https://www.youtube.com/shorts/Ps6pYTzwkXc)
+- [Especificidade: os negativos que o modelo acerta](https://www.youtube.com/shorts/phW8kudmbnI)
+- [A fórmula do Recall: VP ÷ (VP + FN)](https://www.youtube.com/shorts/R8uMKFJXIh8)
+- [Falso Positivo x Falso Negativo: entenda a diferença](https://www.youtube.com/shorts/R64VmSkL-jg)
+- [A fórmula da Precisão: VP ÷ (VP + FP)](https://www.youtube.com/shorts/lNCa-eJJVy0)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas mais longas, para quem quer ir além da trilha.
+
 **Parte 1 — Problema e indicador**
-- [Metodologia CRISP-DM](https://www.youtube.com/watch?v=lYmb30gK3DU&list=PLG3GQy8QFLFg) — onde a definição do problema entra num projeto
-- [Diferença entre Data Science e Machine Learning](https://www.youtube.com/watch?v=P5ma0mzMVgU) — que tipo de pergunta cada um responde
-- [Por que Estatística é essencial na Ciência de Dados](https://www.youtube.com/watch?v=RhfRHeSh-7Q) — por que um número precisa de régua
+
+- [Aula 07 - Metodologia CRISP-DM](https://www.youtube.com/watch?v=lYmb30gK3DU)
+- [Aula 04 - Diferença entre Data Science e Machine Learning](https://www.youtube.com/watch?v=P5ma0mzMVgU)
+- [Aula 01 - Por que Estatística é essencial na Ciência de Dados](https://www.youtube.com/watch?v=RhfRHeSh-7Q)
 
 **Parte 2 — Preparação, análise e baseline**
-- [Análise de Dados](https://www.youtube.com/watch?v=xxafVAQxHro) — o passo da análise exploratória
-- [Fazendo EDA no Titanic](https://www.youtube.com/watch?v=YSgRP76UBq8) — uma EDA completa, na prática
-- [Correlação: relação entre variáveis](https://www.youtube.com/watch?v=gAdAnDHBcaA) — ler relações sem confundir com causa
-- [O que são Outliers?](https://www.youtube.com/watch?v=FJBTYt93YR4) — o que fazer com os extremos
-- [Amostragem e população](https://www.youtube.com/watch?v=j1DBGjyPVZ4) — de que o seu número é amostra
+
+- [Aula 06 - Analise de Dados](https://www.youtube.com/watch?v=xxafVAQxHro)
+- [Aula 09 - Fazendo EDA no Tintanic (Classificação)](https://www.youtube.com/watch?v=YSgRP76UBq8)
+- [Aula 06 - Correlação: Relação entre variáveis](https://www.youtube.com/watch?v=gAdAnDHBcaA)
+- [Aula 07 - O que são Outliers?](https://www.youtube.com/watch?v=FJBTYt93YR4)
+- [Aula 04 - Amostragem e população](https://www.youtube.com/watch?v=j1DBGjyPVZ4)
 
 **Parte 3 — Método e avaliação**
-- [Modelagem Supervisionada — Classificação](https://www.youtube.com/watch?v=iOxAR-nNzsw&list=PLG3GQy8QFLFg) e [Regressão](https://www.youtube.com/watch?v=eKaOJot51bM&list=PLG3GQy8QFLFg) — os dois tipos de método preditivo
-- [Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw&list=PLG3GQy8QFLFg) — como saber se o método é bom
-- [Matriz de Confusão](https://www.youtube.com/watch?v=3Ssae0I67YA&list=PLG3GQy8QFLFg) e [Curva ROC](https://www.youtube.com/watch?v=Td-1KXaLD88&list=PLG3GQy8QFLFg) — acertos, erros e o AUC
-- [Validação Cruzada](https://www.youtube.com/watch?v=_0CxkzVyFBM&list=PLG3GQy8QFLFg) — avaliar sem se enganar
-- [Viés e Variância](https://www.youtube.com/watch?v=Wc5XE9vNK2o) e [Overfitting](https://www.youtube.com/watch?v=Pixx1TFsshg&list=PLG3GQy8QFLFg) — o número bom demais
+
+- [Aula 02 - Modelagem Supervisionada - Classificação](https://www.youtube.com/watch?v=iOxAR-nNzsw)
+- [Aula 01 - Modelagem Supervisionada - Regressão](https://www.youtube.com/watch?v=eKaOJot51bM)
+- [Aula 04 - Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw)
+- [Aula 03 - Matrix de Confusão para Classificaçãoconfusao](https://www.youtube.com/watch?v=3Ssae0I67YA)
+- [Aula 05 - Curva ROC](https://www.youtube.com/watch?v=Td-1KXaLD88)
+- [Aula 13 - Validação Cruzada](https://www.youtube.com/watch?v=_0CxkzVyFBM)
+- [Aula 07 - Viês e Variância](https://www.youtube.com/watch?v=Wc5XE9vNK2o)
+- [Aula 08 - O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg)
 
 **Parte 4 — Recomendação e impacto**
-- [Fazendo Dashboards Analíticos](https://www.youtube.com/watch?v=pW93kToeiUE) — mostrar o impacto com dados
-- [Dashboard](https://www.youtube.com/watch?v=abdkaZMI46U) — o painel que apoia a decisão
-- [Tendências](https://www.youtube.com/watch?v=12IF4meoeu8) — ler a evolução no tempo
+
+- [Data Modeling 10 - Fazendo Dashboards Analíticos](https://www.youtube.com/watch?v=pW93kToeiUE)
+- [Aula 10-  Dashboard](https://www.youtube.com/watch?v=abdkaZMI46U)
+- [Aula 05 - Tendências](https://www.youtube.com/watch?v=12IF4meoeu8)
 
 **Parte 5 — Limitações, riscos e documentação**
-- [Interpretabilidade](https://www.youtube.com/watch?v=lQ6IwXyVeA4) e [Interpretabilidade na prática](https://www.youtube.com/watch?v=P6CL2bVlg98) — explicar por que o método decide o que decide
-- [Regularização (L1/L2)](https://www.youtube.com/watch?v=xO8PKn6Qidk) — segurar o modelo para ele generalizar
+
+- [Aula 11 - Interpretabilidade](https://www.youtube.com/watch?v=lQ6IwXyVeA4)
+- [Aula 12 - Interpretabilidade Hands-on](https://www.youtube.com/watch?v=P6CL2bVlg98)
+- [Aula 10 - Regularização (L1/L2)](https://www.youtube.com/watch?v=xO8PKn6Qidk)
 
 **Parte 6 — Apresentação do estudo de caso**
-- [Dashboards Operacionais](https://www.youtube.com/watch?v=ZLtfLNKB3l4) — levar o número para quem decide
-- [A Era da Análise](https://www.youtube.com/watch?v=IIWcsmJIFgw&list=PLN6BLxkzCZuM) — por que a análise vira decisão (da série *A História do Bit*)
+
+- [Data Modeling 04 - Dashboards Operacionais](https://www.youtube.com/watch?v=ZLtfLNKB3l4)
+- [Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território](https://www.youtube.com/watch?v=IIWcsmJIFgw)
+<!-- videos:fim aprofundar -->
 
 Deixe seu like e comentário nos vídeos do YouTube, isso ajuda e incentiva nosso trabalho.
 
