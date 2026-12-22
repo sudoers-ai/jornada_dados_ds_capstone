@@ -17,8 +17,10 @@ import tempfile
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 
-from liga import contrato  # noqa: E402
-from liga.conferir import Conferencia, MODELOS  # noqa: E402
+from liga import conferir, contrato  # noqa: E402
+from liga.conferir import Conferencia  # noqa: E402
+
+MODELOS = os.path.join(RAIZ, "contrato", "modelo_entrega")
 
 TEXTO_DA_EQUIPE = "\nTexto da equipe: a troca de transportadora reduz o atraso e encarece o frete.\n"
 
@@ -34,6 +36,78 @@ def erros(pasta):
 def gravar(pasta, nome, texto):
     with open(os.path.join(pasta, nome), "w", encoding="utf-8") as fh:
         fh.write(texto)
+
+
+def ler_modelo(nome):
+    with open(os.path.join(MODELOS, nome), encoding="utf-8") as fh:
+        return fh.read()
+
+
+def casos_da_revisao(base, confere):
+    def tenta(nome, caso):
+        """confere() para um caso que, com defeito, levantaria uma excecao."""
+        try:
+            certo = caso()
+        except Exception as e:  # noqa: BLE001
+            nome, certo = "%s (%s)" % (nome, type(e).__name__), False
+        confere(nome, certo)
+
+    pasta = os.path.join(base, "entrega")
+    outros = os.path.join(base, "modelos")
+    os.makedirs(outros)
+    shutil.copytree(MODELOS, pasta)
+
+    def do_arquivo(nome):
+        return [e for e in erros(pasta) if e.startswith(nome) or e.startswith("falta %s" % nome)]
+
+    nome = "apresentacao.md"
+    modelo = ler_modelo(nome)
+    so_titulos = "\n\n".join(
+        ["# Apresentacao do estudo de caso",
+         "## Decisao: trocar a transportadora que mais atrasa nas entregas do Sudeste",
+         "## Evidencia: a taxa de atraso dela e o dobro da media das outras tres transportadoras",
+         "### A diferenca se mantem quando se compara a mesma regiao e a mesma categoria",
+         "## Recomendacao: renegociar o contrato e acompanhar o indicador todo mes"]) + "\n"
+    gravar(pasta, nome, so_titulos)
+    tenta("apresentacao escrita so em titulos aprova", lambda: not do_arquivo(nome))
+    gravar(pasta, nome, modelo.replace("## ", "### 1. ").upper().lower() + "\n" * 2)
+    tenta("modelo so com os titulos renumerados reprova", lambda: any("modelo" in e for e in do_arquivo(nome)))
+
+    cheio = modelo + TEXTO_DA_EQUIPE
+    gravar(outros, nome, cheio)
+    gravar(pasta, nome, cheio)
+    conferir.MODELOS = outros
+    tenta("preenchido dentro de modelo_entrega/ e copiado aprova", lambda: not do_arquivo(nome))
+    os.remove(os.path.join(outros, nome))
+    tenta("modelo movido de modelo_entrega/ nao quebra", lambda: not do_arquivo(nome))
+    conferir.MODELOS = MODELOS
+
+    def gravar_em(codec, texto):
+        with open(os.path.join(pasta, nome), "w", encoding=codec) as fh:
+            fh.write(texto)
+
+    for codec in ["cp1252", "utf-16", "utf-8-sig"]:
+        gravar_em(codec, modelo)
+        tenta("modelo sem preencher em %s reprova" % codec,
+              lambda: any("ainda e o modelo" in e for e in do_arquivo(nome)))
+    gravar_em("cp1252", cheio + "Decisão tomada.\n")
+    tenta("apresentacao preenchida fora de UTF-8 aprova", lambda: not do_arquivo(nome))
+
+    def sem_traceback(arquivo, conteudo):
+        gravar(pasta, arquivo, conteudo)
+        return Conferencia(pasta).rodar_tudo() == 1
+
+    for n, texto in {n: ler_modelo(n) for n in contrato.ARQUIVOS}.items():
+        gravar(pasta, n, texto + TEXTO_DA_EQUIPE)
+    bons = {"decisao": "trocar", "indicador": "taxa de atraso", "baseline": 2,
+            "metodo": 1, "impacto_estimado": 1, "n": 10, "semente": 42}
+    tenta("numeros.json que nao e objeto vira mensagem", lambda: sem_traceback("numeros.json", "7"))
+    gravar(pasta, "numeros.json", json.dumps(bons))
+    tenta("notebook estragado vira mensagem",
+          lambda: sem_traceback("notebooks/01_analise.ipynb", "isto nao e um notebook"))
+
+    tenta("os modelos de hoje estao em liga/modelos_originais.json",
+          lambda: all(ler_modelo(n) in conferir.ORIGINAIS[n] for n in contrato.ARQUIVOS))
 
 
 def main():
@@ -74,6 +148,7 @@ def main():
             gravar(pasta, nome, texto + "\n> " + TEXTO_DA_EQUIPE.strip() + "\n")
         sobra = erros(pasta)
         confere("texto so em citacao aprova%s" % (": " + "; ".join(sobra) if sobra else ""), not sobra)
+        casos_da_revisao(os.path.join(tmp, "revisao"), confere)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     if falhas:

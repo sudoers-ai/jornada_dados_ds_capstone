@@ -1,0 +1,14 @@
+{
+ "ficha_problema.md": [
+  "# Ficha do problema\n\n> Modelo. Apague os lembretes (em itálico) e preencha com o caso da sua equipe.\n> O `make conferir` exige as seções abaixo; o conteúdo e a qualidade são da banca.\n\n## Decisão\n\n*Qual decisão de negócio da Liga a equipe vai apoiar? Uma frase. Ex.: \"A Liga\ndeve parar de usar a transportadora X nas entregas?\"*\n\n## Indicador\n\n*Qual número mede essa decisão? Como ele é calculado a partir de\n`analytics.pedidos`? Ex.: taxa de atraso = pedidos com `dias_entrega >\nprazo_prometido_dias` sobre o total.*\n\n## Partes interessadas\n\n*Quem decide, quem é afetado, quem paga a conta.*\n\n## Escopo\n\n*O que entra e o que fica de fora. Período, UFs, categorias.*\n\n## Hipóteses\n\n*O que a equipe acredita antes de olhar os dados, e que vai testar.*\n\n## Critérios de sucesso\n\n*O que faria a recomendação valer a pena. Limiares concretos.*\n"
+ ],
+ "recomendacao.md": [
+  "# Recomendação\n\n> Modelo. O `make conferir` exige as seções abaixo e que os números batam com\n> o `numeros.json`. A qualidade do argumento é da banca.\n\n## Recomendação\n\n*O que a Liga deve fazer, em uma frase, e por quê.*\n\n## Impacto esperado\n\n*O ganho estimado no indicador. Cite os números do `numeros.json`:\nbaseline, o número do método e o impacto estimado. Mostre a conta.*\n\n## Limitações\n\n*O que os dados e o método não permitem afirmar.*\n\n## Riscos\n\n*O que pode dar errado se a Liga adotar a recomendação. Vieses, efeitos\ncolaterais, custo.*\n"
+ ],
+ "model_card.md": [
+  "# Model card / Ficha do método\n\n> Modelo. Mesmo sem um modelo de ML (uma análise estatística também vale),\n> descreva aqui o método. O `make conferir` exige as seções abaixo.\n\n## Método\n\n*Qual análise, experimento ou modelo foi usado, e por que ele responde à\ndecisão. Se for um modelo, qual algoritmo e quais variáveis.*\n\n## Dados\n\n*De onde vêm (`analytics.pedidos`), o período, o grão, o que foi filtrado.*\n\n## Limitações\n\n*Premissas do método, o que ele assume e onde ele falha. Causalidade:\no efeito observado é atribuível à intervenção?*\n"
+ ],
+ "apresentacao.md": [
+  "# Apresentação do estudo de caso\n\n> Modelo da narrativa executiva da banca. O `make conferir` exige as seções\n> abaixo. A clareza e a defesa são da banca.\n\n## Decisão\n\n*A decisão e o indicador, em uma linha.*\n\n## Evidência\n\n*Os dados e o método, com os números principais.*\n\n## Recomendação\n\n*A recomendação, o impacto esperado, os limites e os riscos.*\n"
+ ]
+}

@@ -33,21 +33,40 @@ def _sem_acento(s):
     return "".join(c for c in s if not unicodedata.combining(c)).lower()
 
 
-MODELOS = os.path.join(RAIZ, "contrato", "modelo_entrega")
+# o texto de cada modelo em cada versao publicada. A conferencia compara com ele, e nao com o
+# disco: a equipe pode preencher ou mover os arquivos de contrato/modelo_entrega/.
+# Mudou um modelo? acrescente a versao nova (tests/testar_modelos.py avisa).
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "modelos_originais.json"),
+          encoding="utf-8") as _fh:
+    ORIGINAIS = json.load(_fh)
+
+# a marca do titulo e a numeracao dele ("## 1. Decisao") nao sao texto da equipe
+MARCA_DE_TITULO = re.compile(r"^#+\s*(\d+[.)]\s*)?")
+
+
+def _ler_texto(arquivo):
+    """O texto do arquivo. Quem salvou no Windows em ANSI ou UTF-16 preencheu do mesmo jeito."""
+    with open(arquivo, "rb") as fh:
+        dados = fh.read()
+    if dados[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return dados.decode("utf-16", "replace")
+    try:
+        return dados.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return dados.decode("cp1252", "replace")
 
 
 def _miolo(texto):
-    """As linhas de conteudo de um .md: sem comentarios e titulos. As citacoes contam: as que o
+    """As linhas de conteudo de um .md, sem comentarios. Titulos e citacoes contam: os que o
     modelo ja traz se anulam na comparacao com ele."""
     texto = re.sub(r"<!--.*?-->", "", texto, flags=re.S)
-    linhas = [" ".join(l.split()) for l in texto.splitlines()]
-    return [l for l in linhas if l and not l.startswith("#")]
+    linhas = [_sem_acento(MARCA_DE_TITULO.sub("", " ".join(l.split()))) for l in texto.splitlines()]
+    return [l for l in linhas if l]
 
 
 def _sem_preencher(texto, nome):
     """True quando o arquivo nao tem uma linha sequer que o modelo ja nao trouxesse."""
-    with open(os.path.join(MODELOS, nome), encoding="utf-8") as fh:
-        return not set(_miolo(texto)) - set(_miolo(fh.read()))
+    return not set(_miolo(texto)) - {l for o in ORIGINAIS[nome] for l in _miolo(o)}
 
 
 def _titulos(texto):
@@ -69,8 +88,7 @@ class Conferencia:
         print("  %sX%s  %s" % (R, F, msg))
 
     def _ler(self, rel):
-        with open(os.path.join(self.pasta, rel), encoding="utf-8") as fh:
-            return fh.read()
+        return _ler_texto(os.path.join(self.pasta, rel))
 
     # 1, 2, 3 - arquivos, notebooks e chaves do numeros.json
     def estrutura(self):
@@ -109,6 +127,8 @@ class Conferencia:
         except json.JSONDecodeError as e:
             self._erro("%s nao e um JSON valido: %s" % (contrato.NUMEROS_DECLARADOS, e))
             return None
+        if not isinstance(dados, dict):
+            dados = {}
         faltam = [k for k in (contrato.CHAVES_TEXTO + contrato.CHAVES_NUMERO) if k not in dados]
         if faltam:
             self._erro("%s nao tem a(s) chave(s): %s" % (contrato.NUMEROS_DECLARADOS, ", ".join(faltam)))
@@ -133,8 +153,8 @@ class Conferencia:
             os.remove(art)
         ep = ExecutePreprocessor(timeout=600, kernel_name="python3")
         for caminho in nbs:
-            nb = nbformat.read(caminho, as_version=4)
             try:
+                nb = nbformat.read(caminho, as_version=4)
                 ep.preprocess(nb, {"metadata": {"path": self.pasta}})
             except Exception as e:  # noqa: BLE001
                 self._erro("o notebook %s quebrou ao rodar do zero:\n      %s"
@@ -151,10 +171,12 @@ class Conferencia:
                        % (contrato.NUMEROS_PRODUZIDOS, ", ".join(contrato.CHAVES_NUMERO)))
             return
         try:
-            prod = json.loads(open(art, encoding="utf-8").read())
+            prod = json.loads(_ler_texto(art))
         except json.JSONDecodeError as e:
             self._erro("%s (gerado pelo notebook) nao e um JSON valido: %s" % (contrato.NUMEROS_PRODUZIDOS, e))
             return
+        if not isinstance(prod, dict):
+            prod = {}
         divergentes = []
         for k in contrato.CHAVES_NUMERO:
             d, p = declarados.get(k), prod.get(k)
@@ -172,6 +194,15 @@ class Conferencia:
             self._ok("os numeros declarados batem com os que o notebook recalculou (reprodutivel)")
 
     def rodar_tudo(self):
+        try:
+            return self._tudo()
+        except Exception as e:  # noqa: BLE001  -- a equipe le o motivo, nunca um traceback
+            motivo = (str(e).strip() or type(e).__name__).splitlines()[0]
+            self._erro("nao deu para terminar a conferencia; revise os arquivos da entrega (%s: %s)"
+                       % (type(e).__name__, motivo))
+            return 1
+
+    def _tudo(self):
         print()
         print("%sConferindo a entrega em %s%s" % (N, os.path.relpath(self.pasta, RAIZ), F))
         print()
