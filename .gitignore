@@ -7,6 +7,8 @@ saida/
 
 # os artefatos que o notebook da equipe gera ao rodar
 entrega/artefatos/
+# rodando pelo JupyterLab, o notebook grava ao lado dele
+entrega/notebooks/artefatos/
 
 # os chamados do dia a dia (estado local da equipe)
 .cenarios.json
