@@ -17,6 +17,7 @@ banca, pela rubrica (contrato/rubrica.md). Cada X diz o que resolve.
 import glob
 import json
 import os
+import re
 import sys
 import unicodedata
 
@@ -30,6 +31,22 @@ from liga.banco import RAIZ, V, A, R, C, N, F
 def _sem_acento(s):
     s = unicodedata.normalize("NFKD", s)
     return "".join(c for c in s if not unicodedata.combining(c)).lower()
+
+
+MODELOS = os.path.join(RAIZ, "contrato", "modelo_entrega")
+
+
+def _miolo(texto):
+    """As linhas de conteudo de um .md: sem comentarios, instrucoes (citacao) e titulos."""
+    texto = re.sub(r"<!--.*?-->", "", texto, flags=re.S)
+    linhas = [" ".join(l.split()) for l in texto.splitlines()]
+    return [l for l in linhas if l and not l.startswith((">", "#"))]
+
+
+def _sem_preencher(texto, nome):
+    """True quando o arquivo nao tem uma linha sequer que o modelo ja nao trouxesse."""
+    with open(os.path.join(MODELOS, nome), encoding="utf-8") as fh:
+        return not set(_miolo(texto)) - set(_miolo(fh.read()))
 
 
 def _titulos(texto):
@@ -69,6 +86,8 @@ class Conferencia:
             faltam = [s for s in reg["secoes"] if _sem_acento(s) not in titulos]
             if faltam:
                 self._erro("%s nao tem a(s) secao(oes): %s (use um titulo ## com esse nome)" % (nome, ", ".join(faltam)))
+            elif _sem_preencher(texto, nome):
+                self._erro("%s ainda e o modelo, sem preencher: escreva o texto da equipe no lugar dos lembretes em italico" % nome)
             else:
                 self._ok("%s preenchido, com as %d secoes exigidas" % (nome, len(reg["secoes"])))
 
@@ -93,9 +112,15 @@ class Conferencia:
         if faltam:
             self._erro("%s nao tem a(s) chave(s): %s" % (contrato.NUMEROS_DECLARADOS, ", ".join(faltam)))
             return None
+        sem_texto = [k for k in contrato.CHAVES_TEXTO
+                     if not str(dados.get(k) or "").strip() or str(dados.get(k)).strip().startswith("PREENCHA")]
+        if sem_texto:
+            self._erro("em %s, a(s) chave(s) %s ainda esta(o) sem o texto da equipe (troque o PREENCHA)"
+                       % (contrato.NUMEROS_DECLARADOS, ", ".join(sem_texto)))
         nao_num = [k for k in contrato.CHAVES_NUMERO if not isinstance(dados.get(k), (int, float))]
         if nao_num:
             self._erro("em %s, a(s) chave(s) %s precisa(m) ser numero" % (contrato.NUMEROS_DECLARADOS, ", ".join(nao_num)))
+        if sem_texto or nao_num:
             return None
         self._ok("%s declara as chaves exigidas (%s)" % (contrato.NUMEROS_DECLARADOS, ", ".join(contrato.CHAVES_NUMERO)))
         return dados

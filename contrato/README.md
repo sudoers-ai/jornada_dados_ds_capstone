@@ -57,7 +57,9 @@ recomendação está afirmando um número que o código não reproduz.
 
 A entrega é **aceita** (não é nota) quando:
 
-1. todos os arquivos acima existem, estão preenchidos e têm as seções exigidas;
+1. todos os arquivos acima existem, estão preenchidos e têm as seções exigidas
+   (o modelo copiado sem texto da equipe não conta, nem o `PREENCHA` do
+   `numeros.json`);
 2. há ao menos um notebook em `entrega/notebooks/`;
 3. o `numeros.json` traz todas as chaves, e as numéricas são números;
 4. os notebooks rodam **do zero**, sem erro, e gravam `artefatos/numeros.json`;

@@ -157,6 +157,7 @@ guarda-apagar:
 testar-sem-solucao: guarda-apagar subir ## (prova publica) a entrega vazia e os chamados reprovam, e os docs batem
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) python tests/testar_trilha.py
+	@$(NO_JUPYTER) python tests/testar_modelos.py
 	@$(MAKE) --no-print-directory testar-cenarios
 	@$(MAKE) --no-print-directory testar-docs
 
