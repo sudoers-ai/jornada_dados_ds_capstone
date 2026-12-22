@@ -76,6 +76,7 @@ def casos_da_revisao(base, confere):
     cheio = modelo + TEXTO_DA_EQUIPE
     gravar(outros, nome, cheio)
     gravar(pasta, nome, cheio)
+    # hoje a conferencia nao le os modelos do disco; se voltar a ler por MODELOS, o caso pega
     conferir.MODELOS = outros
     tenta("preenchido dentro de modelo_entrega/ e copiado aprova", lambda: not do_arquivo(nome))
     os.remove(os.path.join(outros, nome))
