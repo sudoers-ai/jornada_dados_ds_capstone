@@ -3,8 +3,8 @@
 **De:** Rafaela, da Controladoria
 
 > Peguei a tabela de receita por categoria para conferir o fechamento, e a
-> **soma geral ficou menor** que o nosso faturamento. Parece que **uma
-> categoria sumiu** do relatório. O script é o `chamados/j2.py`. Pode trazer
+> **soma geral ficou menor** que o nosso faturamento. Parece que
+> **uma categoria sumiu** do relatório. O script é o `chamados/j2.py`. Pode trazer
 > todas as categorias, com a receita certa?
 
 **Está resolvido quando:** `chamados.receita_por_categoria` tem **todas** as categorias da Liga, cada uma com a receita de verdade, e a soma geral fecha com o faturamento total.

@@ -5,8 +5,8 @@
 > Preciso decidir se troco uma transportadora, e a tabela de atraso mostra
 > **todas com taxa baixinha**, nenhuma passando de uns 15%. Isso não bate com as
 > reclamações que recebo de uma delas. Acho que a conta da taxa está errada. O
-> script é o `chamados/j3.py`. Pode deixar a taxa de atraso **por
-> transportadora** correta?
+> script é o `chamados/j3.py`. Pode deixar a taxa de atraso
+> **por transportadora** correta?
 
 **Está resolvido quando:** `chamados.atraso_por_transportadora` tem, para cada transportadora, o número de pedidos e a taxa de atraso de verdade (os atrasos **dela** divididos pelos pedidos **dela**).
 
