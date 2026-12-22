@@ -37,10 +37,11 @@ MODELOS = os.path.join(RAIZ, "contrato", "modelo_entrega")
 
 
 def _miolo(texto):
-    """As linhas de conteudo de um .md: sem comentarios, instrucoes (citacao) e titulos."""
+    """As linhas de conteudo de um .md: sem comentarios e titulos. As citacoes contam: as que o
+    modelo ja traz se anulam na comparacao com ele."""
     texto = re.sub(r"<!--.*?-->", "", texto, flags=re.S)
     linhas = [" ".join(l.split()) for l in texto.splitlines()]
-    return [l for l in linhas if l and not l.startswith((">", "#"))]
+    return [l for l in linhas if l and not l.startswith("#")]
 
 
 def _sem_preencher(texto, nome):

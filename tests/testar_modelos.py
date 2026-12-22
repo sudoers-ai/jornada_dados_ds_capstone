@@ -69,6 +69,11 @@ def main():
              "metodo": 1, "impacto_estimado": 1, "n": 10, "semente": 42}))
         sobra = erros(pasta)
         confere("texto da equipe aprova%s" % (": " + "; ".join(sobra) if sobra else ""), not sobra)
+
+        for nome, texto in modelos.items():
+            gravar(pasta, nome, texto + "\n> " + TEXTO_DA_EQUIPE.strip() + "\n")
+        sobra = erros(pasta)
+        confere("texto so em citacao aprova%s" % (": " + "; ".join(sobra) if sobra else ""), not sobra)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     if falhas:
