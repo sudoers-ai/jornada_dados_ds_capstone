@@ -1,6 +1,7 @@
 # 🎓 Liga Sudoers — Capstone de Ciência de Dados
 
-<!-- JORNADA_NOME: pendente -->
+> 🗺️ **Na Jornada, este curso é «A decisão que você vai defender».** Você assume o contrato de ponta a ponta: da ficha do problema ao método, à recomendação e à apresentação.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_ds_capstone) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
 
 > Parte da **Jornada de Dados**, Módulo 4. Este é o **projeto final** do MBA de
 > Data Science: *Decision Intelligence & AI Analytics Product*. A equipe pega
