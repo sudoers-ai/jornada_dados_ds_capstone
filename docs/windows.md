@@ -187,7 +187,7 @@ progresso. Na próxima aula: abra o Docker Desktop, abra o Ubuntu,
 | `http://localhost:9861` não abre no navegador | O JupyterLab ainda está subindo, ou o Docker foi fechado | `make status`. Espere aparecer `2 de 2 prontos` |
 | `ports are not available` ou `address already in use` no `make subir` | Outro programa do Windows usa a porta 9861 ou a 9860 | Abra o arquivo `.env` (`nano .env`), troque `PORTA_JUPYTER=9861` por `PORTA_JUPYTER=9961` (ou `PORTA_POSTGRES=9860` por `9960`), salve com `Ctrl+O`, `Enter`, `Ctrl+X` e rode `make subir` de novo. O endereço passa a ser http://localhost:9961 |
 | O JupyterLab abre mas pede *token* ou senha | Você abriu outro Jupyter, o seu do Windows | Confira o endereço: tem que ser a porta **9861** |
-| `Permission denied` ao salvar um notebook | O repositório foi clonado com `sudo` ou dentro de `/mnt/c` | Clone de novo, **sem** `sudo`, dentro de `~` (passo 4) |
+| `Permission denied` ao salvar um notebook | O repositório foi clonado com `sudo` ou dentro de `/mnt/c` | Clone de novo, **sem** `sudo`, dentro de `~/jornada` (passo 4) |
 
 Não resolveu? Rode `make diagnostico` no terminal do Ubuntu, copie a saída e
 mande ao instrutor. Veja também o [FAQ geral](./faq.md).
