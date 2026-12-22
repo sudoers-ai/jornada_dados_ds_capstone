@@ -58,7 +58,7 @@ def main():
             with open(os.path.join(MODELOS, nome), encoding="utf-8") as fh:
                 modelos[nome] = fh.read()
             so_titulos = [l for l in modelos[nome].splitlines() if l.startswith("#")]
-            gravar(pasta, nome, "\n\n".join(so_titulos) + "\n" * 500 + "&lt;!-- %s --&gt;" % ("x" * 500))
+            gravar(pasta, nome, "\n\n".join(so_titulos) + "\n" * 500 + "<!-- %s -->" % ("x" * 500))
         saida = erros(pasta)
         confere("so os titulos reprovam", all(any(nome in e for e in saida) for nome in contrato.ARQUIVOS))
 
