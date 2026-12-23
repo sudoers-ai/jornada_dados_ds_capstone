@@ -2,8 +2,8 @@
 
 **De:** Teresa, diretora de Operações
 
-> Vocês me trouxeram o ticket médio dos **clientes de primeira compra no RJ que
-> usaram cupom** como um número exato, e a partir dele querem redirecionar o
+> Vocês me trouxeram o ticket médio dos
+> **clientes de primeira compra no RJ que usaram cupom** como um número exato, e a partir dele querem redirecionar o
 > orçamento de cupom. Mas são **poucos pedidos**. Qual é a **margem**? Sem a
 > faixa, eu não decido. O script é o `chamados/s1.py`.
 

@@ -6,8 +6,8 @@
 > propor cancelar o contrato com ela. Mas o pessoal de Dados levantou uma
 > dúvida: será que não é só porque **ela atrasa mais**, e pedido atrasado é
 > devolvido com mais frequência, não importa a transportadora? Antes de eu
-> decidir, me mostrem a devolução **separando quem atrasou de quem não
-> atrasou**. O script é o `chamados/p1.py`.
+> decidir, me mostrem a devolução
+> **separando quem atrasou de quem não atrasou**. O script é o `chamados/p1.py`.
 
 **Está resolvido quando:** `chamados.devolucao_por_atraso` tem uma linha por transportadora **e** por situação de atraso (atrasado sim/não), cada uma com a taxa de devolução de verdade — o que deixa ver se a devolução segue o atraso ou a transportadora.
 

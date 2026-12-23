@@ -111,8 +111,8 @@ rodar:       ## roda um arquivo .py no container (make rodar f=chamados/j1.py)
 	@$(NO_JUPYTER) python -c "import runpy, sys; sys.argv = ['$(f)']; runpy.run_path('$(f)', run_name='__main__')"
 
 # ---------------------------------------------------------------- contrato
-conferir:    ## a entrega (sem c=) ou um chamado (make conferir c=j1)
-	@if [ -n "$(c)" ]; then bash scripts/cenario.sh conferir "$(c)"; else bash scripts/conferir.sh $(dir); fi
+conferir:    ## a entrega, um entregável (make conferir e=1) ou um chamado (make conferir c=j1)
+	@if [ -n "$(c)" ]; then bash scripts/cenario.sh conferir "$(c)"; else bash scripts/conferir.sh "$(dir)" "$(e)"; fi
 
 gabarito:    ## copia os modelos do contrato para entrega/ (o ponto de partida da equipe)
 	@$(NO_JUPYTER) python -m liga.gabarito $(args)
@@ -157,6 +157,7 @@ guarda-apagar:
 testar-sem-solucao: guarda-apagar subir ## (prova publica) a entrega vazia e os chamados reprovam, e os docs batem
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) python tests/testar_trilha.py
+	@$(NO_JUPYTER) python tests/testar_modelos.py
 	@$(MAKE) --no-print-directory testar-cenarios
 	@$(MAKE) --no-print-directory testar-docs
 

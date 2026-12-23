@@ -2,8 +2,8 @@
 
 **De:** Marina, do Marketing
 
-> Quero decidir se mantenho o orçamento de cupom. O relatório me dá só a **média
-> geral** de uso de cupom, uns 23%, e com isso não consigo ver **para quem** o
+> Quero decidir se mantenho o orçamento de cupom. O relatório me dá só a
+> **média geral** de uso de cupom, uns 23%, e com isso não consigo ver **para quem** o
 > cupom está indo. Minha hipótese é que ele se concentra no **app** e na
 > **primeira compra**. Me mostre o uso de cupom quebrado por canal e por
 > primeira compra. O script é o `chamados/s3.py`.
