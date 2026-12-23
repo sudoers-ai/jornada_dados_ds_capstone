@@ -8,9 +8,10 @@
 # da banca (contrato/rubrica.md).
 #
 #   make conferir              confere a pasta entrega/
+#   make conferir e=1          confere so o entregavel 1 (1 a 5, como na tabela do contrato)
 #   make conferir dir=CAMINHO  confere outra pasta (manutencao)
 # ==========================================================================
 set -uo pipefail
 cd "$(dirname "$0")/.." && . scripts/comum.sh
 exigir_no_ar || exit 1
-no_jupyter python -m liga.conferir "${1:-entrega}"
+no_jupyter python -m liga.conferir "${1:-entrega}" "${2:-}"

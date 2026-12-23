@@ -12,7 +12,7 @@ Confere a pasta entrega/ (ou outra, com dir=CAMINHO) item por item:
 NAO julga a qualidade (se a decisao e boa, se o impacto convence): isso e da
 banca, pela rubrica (contrato/rubrica.md). Cada X diz o que resolve.
 
-    python -m liga.conferir [pasta]
+    python -m liga.conferir [pasta] [entregavel, de 1 a 5]
 """
 import glob
 import json
@@ -73,9 +73,14 @@ def _titulos(texto):
     return [_sem_acento(l.lstrip("#").strip()) for l in texto.splitlines() if l.lstrip().startswith("#")]
 
 
+# o entregavel de cada etapa (a tabela de contrato/README.md); o 2 e o notebook com o numeros.json
+ENTREGAVEIS = {"1": "ficha_problema.md", "2": None, "3": "model_card.md", "4": "recomendacao.md", "5": "apresentacao.md"}
+
+
 class Conferencia:
-    def __init__(self, pasta):
+    def __init__(self, pasta, parte=""):
         self.pasta = pasta if os.path.isabs(pasta) else os.path.join(RAIZ, pasta)
+        self.parte = parte
         self.erros = []
         self.ok = []
 
@@ -93,6 +98,8 @@ class Conferencia:
     # 1, 2, 3 - arquivos, notebooks e chaves do numeros.json
     def estrutura(self):
         for nome, reg in contrato.ARQUIVOS.items():
+            if self.parte and nome != ENTREGAVEIS[self.parte]:
+                continue
             caminho = os.path.join(self.pasta, nome)
             if not os.path.exists(caminho):
                 self._erro("falta %s (%s). Comece pelo modelo: contrato/modelo_entrega/%s" % (nome, reg["sobre"], nome))
@@ -110,6 +117,8 @@ class Conferencia:
             else:
                 self._ok("%s preenchido, com as %d secoes exigidas" % (nome, len(reg["secoes"])))
 
+        if self.parte and self.parte != "2":
+            return []
         nbs = sorted(glob.glob(os.path.join(self.pasta, contrato.PASTA_NOTEBOOKS, "*.ipynb")))
         if not nbs:
             self._erro("nenhum notebook em %s/ (a analise que gera os numeros roda num notebook)" % contrato.PASTA_NOTEBOOKS)
@@ -204,10 +213,12 @@ class Conferencia:
 
     def _tudo(self):
         print()
-        print("%sConferindo a entrega em %s%s" % (N, os.path.relpath(self.pasta, RAIZ), F))
+        qual = "o entregável %s da entrega" % self.parte if self.parte else "a entrega"
+        print("%sConferindo %s em %s%s" % (N, qual, os.path.relpath(self.pasta, RAIZ), F))
         print()
         nbs = self.estrutura()
-        declarados = self.declarados()
+        # os numeros sao do entregavel 2, e a recomendacao (4) os afirma
+        declarados = self.declarados() if self.parte in ("", "2", "4") else None
         if nbs and declarados is not None:
             if self.rodar(nbs):
                 self.bater(declarados)
@@ -216,13 +227,20 @@ class Conferencia:
             print("%s%d item(ns) a resolver.%s O texto de cada X diz como. A rubrica da banca: contrato/rubrica.md"
                   % (R, len(self.erros), F))
             return 1
+        if self.parte:
+            print("%sEntregável %s conferido.%s Para conferir a entrega inteira: make conferir" % (V, self.parte, F))
+            return 0
         print("%sEntrega completa e reprodutivel.%s O conferir nao julga a qualidade: a nota e da banca (contrato/rubrica.md)." % (V, F))
         return 0
 
 
 def main():
-    pasta = sys.argv[1] if len(sys.argv) > 1 else "entrega"
-    return Conferencia(pasta).rodar_tudo()
+    pasta = (sys.argv[1] if len(sys.argv) > 1 else "") or "entrega"
+    parte = (sys.argv[2] if len(sys.argv) > 2 else "").strip()
+    if parte and parte not in ENTREGAVEIS:
+        print("%s❌ o entregável %s não existe: use e=1 a e=%d%s" % (R, parte, len(ENTREGAVEIS), F))
+        return 2
+    return Conferencia(pasta, parte).rodar_tudo()
 
 
 if __name__ == "__main__":

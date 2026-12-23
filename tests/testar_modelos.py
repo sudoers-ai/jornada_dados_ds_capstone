@@ -107,6 +107,17 @@ def casos_da_revisao(base, confere):
     tenta("notebook estragado vira mensagem",
           lambda: sem_traceback("notebooks/01_analise.ipynb", "isto nao e um notebook"))
 
+    # cada etapa da Jornada (make conferir e=N) confere so o entregavel dela
+    def parte(n):
+        c = Conferencia(pasta, n)
+        c.estrutura()
+        return c.erros
+    gravar(pasta, "model_card.md", ler_modelo("model_card.md"))
+    tenta("e=1 nao reprova por causa do entregavel 3", lambda: not parte("1"))
+    tenta("e=3 reprova o model card sem preencher", lambda: len(parte("3")) == 1)
+    tenta("todo arquivo do contrato tem a sua etapa",
+          lambda: set(contrato.ARQUIVOS) == {a for a in conferir.ENTREGAVEIS.values() if a})
+
     tenta("os modelos de hoje estao em liga/modelos_originais.json",
           lambda: all(ler_modelo(n) in conferir.ORIGINAIS[n] for n in contrato.ARQUIVOS))
 

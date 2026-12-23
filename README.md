@@ -173,7 +173,8 @@ Mostra os serviços e, para cada entregável do contrato, se já está na pasta.
 ### 7. Confira a entrega
 
 ```bash
-make conferir
+make conferir        # a entrega inteira
+make conferir e=1    # só o entregável 1 (de 1 a 5, como na tabela do contrato)
 ```
 
 Confere, item por item, se a entrega está completa e roda. No começo, tudo em
