@@ -1,6 +1,7 @@
 # 🎓 Liga Sudoers — Capstone de Ciência de Dados
 
-<!-- JORNADA_NOME: pendente -->
+> 🗺️ **Na Jornada, este curso é «A decisão que você vai defender».** Você assume o contrato de ponta a ponta: da ficha do problema ao método, à recomendação e à apresentação.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_ds_capstone) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
 
 > Parte da **Jornada de Dados**, Módulo 4. Este é o **projeto final** do MBA de
 > Data Science: *Decision Intelligence & AI Analytics Product*. A equipe pega
@@ -115,10 +116,18 @@ quiser atualizar, feche os desafios abertos e rode `make atualizar`.
 
 ### 1. Baixe o repositório
 
+Digite uma linha de cada vez:
+
 ```bash
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_dados_ds_capstone.git
 cd jornada_dados_ds_capstone
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
+
+Já baixou em outra pasta e ainda não clicou em **Instalar**? No terminal, crie a pasta com `mkdir -p ~/jornada`, mova o curso com `mv ~/jornada_dados_ds_capstone ~/jornada/` (se você baixou em outro lugar, troque `~/jornada_dados_ds_capstone` por ele) e recarregue a página. Se já clicou, peça ajuda na Recepção da Liga antes de mover.
 
 ### 2. Confira o terreno
 
