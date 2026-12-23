@@ -28,7 +28,7 @@ A decisão precisa de um **indicador** mensurável a partir dos dados e de um
 | 2 | `notebooks/*.ipynb` | o(s) notebook(s) que leem `analytics.pedidos`, calculam o baseline, aplicam o método e **gravam `artefatos/numeros.json`** |
 | 2 | `numeros.json` | os números que a equipe **afirma** na recomendação (ver abaixo) |
 | 3 | `model_card.md` | as seções **Método**, **Dados** e **Limitações** |
-| 4 | `recomendacao.md` | as seções **Recomendação**, **Impacto esperado**, **Limitações** e **Riscos** |
+| 4 | `recomendacao.md` | as seções **Recomendação**, **Impacto esperado**, **Limitações** e **Riscos**; usa os números do `numeros.json` do entregável 2, já preenchido |
 | 5 | `apresentacao.md` | as seções **Decisão**, **Evidência** e **Recomendação** (a narrativa da banca) |
 
 Os modelos de cada arquivo estão em [modelo_entrega/](./modelo_entrega/). O
@@ -54,6 +54,8 @@ O notebook, ao rodar, **recalcula** essas chaves numéricas e grava em
 recomendação está afirmando um número que o código não reproduz.
 
 ## Os critérios de aceite (o `make conferir`)
+
+Para conferir só um entregável da tabela, use o número dele: `make conferir e=1`.
 
 A entrega é **aceita** (não é nota) quando:
 

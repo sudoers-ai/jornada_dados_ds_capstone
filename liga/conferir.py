@@ -194,7 +194,7 @@ class Conferencia:
             elif abs(d - p) > contrato.TOLERANCIA * max(1.0, abs(d)):
                 divergentes.append("%s: voce declarou %s, o notebook recalculou %s" % (k, d, p))
         if divergentes:
-            self._erro("os numeros da recomendacao NAO batem com o que o notebook recalcula:")
+            self._erro("os numeros do numeros.json NAO batem com o que o notebook recalcula:")
             for d in divergentes:
                 print("        - %s" % d)
             print("      %sRefaca a conta no notebook e copie os numeros certos para %s.%s"
@@ -219,6 +219,8 @@ class Conferencia:
         nbs = self.estrutura()
         # os numeros sao do entregavel 2, e a recomendacao (4) os afirma
         declarados = self.declarados() if self.parte in ("", "2", "4") else None
+        if self.parte == "4" and declarados is None:
+            print("      %sA recomendação usa os números do entregável 2. Faça-o antes: make conferir e=2%s" % (C, F))
         if nbs and declarados is not None:
             if self.rodar(nbs):
                 self.bater(declarados)
@@ -227,6 +229,8 @@ class Conferencia:
             print("%s%d item(ns) a resolver.%s O texto de cada X diz como. A rubrica da banca: contrato/rubrica.md"
                   % (R, len(self.erros), F))
             return 1
+        if self.parte == "4":
+            print("Quem confere se os números batem com o notebook é o entregável 2: make conferir e=2")
         if self.parte:
             print("%sEntregável %s conferido.%s Para conferir a entrega inteira: make conferir" % (V, self.parte, F))
             return 0

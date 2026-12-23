@@ -115,6 +115,13 @@ def casos_da_revisao(base, confere):
     gravar(pasta, "model_card.md", ler_modelo("model_card.md"))
     tenta("e=1 nao reprova por causa do entregavel 3", lambda: not parte("1"))
     tenta("e=3 reprova o model card sem preencher", lambda: len(parte("3")) == 1)
+    gravar(pasta, "model_card.md", ler_modelo("model_card.md") + TEXTO_DA_EQUIPE)
+    gravar(pasta, "numeros.json", json.dumps(bons))
+    for n in "1345":
+        tenta("e=%s com o entregavel pronto aprova" % n, lambda: Conferencia(pasta, n).rodar_tudo() == 0)
+    tenta("e=2 com o notebook estragado reprova", lambda: Conferencia(pasta, "2").rodar_tudo() == 1)
+    gravar(pasta, "numeros.json", ler_modelo("numeros.json"))
+    tenta("e=4 sem o numeros.json preenchido reprova", lambda: Conferencia(pasta, "4").rodar_tudo() == 1)
     tenta("todo arquivo do contrato tem a sua etapa",
           lambda: set(contrato.ARQUIVOS) == {a for a in conferir.ENTREGAVEIS.values() if a})
 

@@ -10,7 +10,7 @@ Todo `make` corresponde a comandos `docker`. Lista rápida: `make ajuda`.
 | `make subir` | sobe o banco e o JupyterLab, e carrega os dados da Liga na primeira vez |
 | `make carregar` | recarrega os dados (`args=--limpar` apaga e carrega de novo) |
 | `make status` | os serviços e cada entregável do contrato na pasta `entrega/` |
-| `make conferir` | a entrega está completa e roda? item por item (`dir=CAMINHO` confere outra pasta) |
+| `make conferir` | a entrega está completa e roda? item por item (`e=1` a `e=5` confere só um entregável; `dir=CAMINHO` confere outra pasta) |
 | `make gabarito` | copia os modelos do contrato para `entrega/` (`args=--forcar` sobrescreve) |
 | `make jupyter` | mostra o endereço do JupyterLab |
 | `make psql` | abre o `psql` nos dados da Liga |
