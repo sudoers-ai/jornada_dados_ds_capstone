@@ -144,6 +144,7 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 testar-docs: ## (manutencao) confere os docs e a familia de imagens
 	@python3 tests/conferir_docs.py
 	@if [ -f checar_familia.py ]; then python3 checar_familia.py; else echo "  (checar_familia.py pendente: copie de comum/ com copiar_familia.sh)"; fi
+	@python3 tests/test_recusa.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 # Guarda: a prova publica apaga e refaz o seu trabalho (chamados/) para testar do zero.
